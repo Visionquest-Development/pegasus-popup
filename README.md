@@ -6,6 +6,20 @@ How to use in your WordPress site<br>
 Shortcode Attributes: http://pegasustheme.com/pegasus-popup/
 
 
+## Site-wide popup (Popup Settings page)
+Manage one site-wide popup from the WordPress admin, with no code:
+- Pegasus theme: **Pegasus Plugins Suite > Popup Settings**. Other themes: **Popup > Popup Settings**.
+- URL: `/wp-admin/admin.php?page=pegasus_popup_options`
+- Needs CMB2 (bundled with the Pegasus theme, or install the free CMB2 plugin on other themes).
+
+Fields: enable/disable, show on (homepage only or every page), hide after closing (days), light/dark style, logo, Heading 1 and Heading 2 (each H1/H2/H3), paragraph (WYSIWYG), optional button (text, link, new tab), and optional coupon label and code with a "Copy code" button.
+
+Settings are stored in the `pegasus_popup_options` option. The popup uses a native `<dialog>` (Esc and the close button close it, focus stays inside). Its CSS and JS (`css/pegasus-popup-modal.css`, `js/pegasus-popup-modal.js`) only load when the popup is shown.
+
+Restyle it from a theme by overriding these custom properties on `.pegasus-popup-modal`: `--pegasus-popup-bg`, `--pegasus-popup-text`, `--pegasus-popup-accent`, `--pegasus-popup-accent-text`, `--pegasus-popup-border`, `--pegasus-popup-radius`, `--pegasus-popup-max-width`, `--pegasus-popup-logo-width`.
+
+Filters: `pegasus_popup_should_display`, `pegasus_popup_delay` (ms, default 800), `pegasus_popup_logo_alt`, `pegasus_popup_dialog_label`, `pegasus_popup_settings_parent_slug`.
+
 ## Installation
 How to install to your WordPress site
 

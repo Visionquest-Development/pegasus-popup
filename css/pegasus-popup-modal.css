@@ -1,0 +1,208 @@
+/**
+ * Pegasus Popup: site-wide popup (Popup Settings page).
+ * Themes can restyle it by overriding the custom properties below in their own stylesheet.
+ */
+.pegasus-popup-modal {
+	--pegasus-popup-bg: #ffffff;
+	--pegasus-popup-text: #1d1d1f;
+	--pegasus-popup-accent: #0d6efd;
+	--pegasus-popup-accent-text: #ffffff;
+	--pegasus-popup-border: var(--pegasus-popup-accent);
+	--pegasus-popup-radius: 12px;
+	--pegasus-popup-max-width: 640px;
+	--pegasus-popup-logo-width: 180px;
+
+	box-sizing: border-box;
+	width: calc(100% - 2rem);
+	max-width: var(--pegasus-popup-max-width);
+	max-height: calc(100% - 2rem);
+	margin: auto;
+	padding: 0;
+	overflow: auto;
+	border: 4px solid var(--pegasus-popup-border);
+	border-radius: var(--pegasus-popup-radius);
+	background: var(--pegasus-popup-bg);
+	color: var(--pegasus-popup-text);
+	box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+}
+
+.pegasus-popup-modal--dark {
+	--pegasus-popup-bg: #000000;
+	--pegasus-popup-text: #ffffff;
+	--pegasus-popup-accent: #ff8200;
+	--pegasus-popup-accent-text: #000000;
+}
+
+.pegasus-popup-modal::backdrop {
+	background: rgba(0, 0, 0, .65);
+}
+
+.pegasus-popup-modal[open] {
+	animation: pegasus-popup-in .25s ease-out;
+}
+
+@keyframes pegasus-popup-in {
+	from { opacity: 0; transform: translateY(12px) scale(.98); }
+	to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pegasus-popup-modal[open] { animation: none; }
+}
+
+.pegasus-popup-modal__inner {
+	position: relative;
+	padding: 2.75rem 1.5rem 2rem;
+	text-align: center;
+}
+
+.pegasus-popup-modal__close {
+	position: absolute;
+	top: .5rem;
+	right: .5rem;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	font-size: 2rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.pegasus-popup-modal__close:hover {
+	background: rgba(127, 127, 127, .2);
+}
+
+.pegasus-popup-modal__close:focus-visible,
+.pegasus-popup-modal__copy:focus-visible,
+.pegasus-popup-modal__button:focus-visible,
+.pegasus-popup-modal__content a:focus-visible {
+	outline: 3px solid var(--pegasus-popup-accent);
+	outline-offset: 3px;
+}
+
+.pegasus-popup-modal__logo {
+	margin: 0 auto 1rem;
+}
+
+.pegasus-popup-modal__logo-img {
+	display: block;
+	max-width: var(--pegasus-popup-logo-width);
+	height: auto;
+	margin: 0 auto;
+}
+
+.pegasus-popup-modal__heading {
+	margin: .25rem 0 .75rem;
+	color: inherit;
+	font-weight: 900;
+	line-height: 1.1;
+	text-transform: uppercase;
+	letter-spacing: .5px;
+}
+
+.pegasus-popup-modal__heading--1 {
+	font-size: clamp(2.25rem, 7vw, 4rem);
+	color: var(--pegasus-popup-accent);
+}
+
+.pegasus-popup-modal__heading--2 {
+	font-size: clamp(1.1rem, 4.5vw, 1.75rem);
+}
+
+.pegasus-popup-modal__content {
+	margin: 0 0 1rem;
+	font-size: clamp(1rem, 3.5vw, 1.125rem);
+}
+
+.pegasus-popup-modal__content > :last-child {
+	margin-bottom: 0;
+}
+
+.pegasus-popup-modal__content a {
+	color: var(--pegasus-popup-accent);
+	text-decoration: underline;
+}
+
+.pegasus-popup-modal__coupon {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: .5rem .75rem;
+	margin: 1.25rem 0;
+}
+
+.pegasus-popup-modal__coupon-label {
+	font-weight: 800;
+	text-transform: uppercase;
+}
+
+.pegasus-popup-modal__coupon-code {
+	padding: .2rem .6rem;
+	border: 2px dashed var(--pegasus-popup-accent);
+	border-radius: 6px;
+	background: transparent;
+	color: var(--pegasus-popup-accent);
+	font-size: clamp(1.5rem, 6vw, 2.25rem);
+	font-weight: 800;
+	letter-spacing: 1px;
+}
+
+.pegasus-popup-modal__copy,
+.pegasus-popup-modal__button {
+	display: inline-block;
+	padding: .65rem 1.25rem;
+	border: 2px solid var(--pegasus-popup-accent);
+	border-radius: 6px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.pegasus-popup-modal__copy {
+	background: transparent;
+	color: inherit;
+}
+
+.pegasus-popup-modal__copy.is-copied {
+	background: var(--pegasus-popup-accent);
+	color: var(--pegasus-popup-accent-text);
+}
+
+.pegasus-popup-modal__actions {
+	margin-top: 1.25rem;
+}
+
+.pegasus-popup-modal__button,
+.pegasus-popup-modal__button:visited {
+	background: var(--pegasus-popup-accent);
+	color: var(--pegasus-popup-accent-text);
+}
+
+.pegasus-popup-modal__button:hover,
+.pegasus-popup-modal__button:focus {
+	filter: brightness(1.1);
+	color: var(--pegasus-popup-accent-text);
+}
+
+.pegasus-popup-modal__sr-only,
+.pegasus-popup-modal__sr-status {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+html.pegasus-popup-open {
+	overflow: hidden;
+}

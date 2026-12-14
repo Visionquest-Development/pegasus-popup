@@ -2,8 +2,8 @@
 /*
 Plugin Name: Pegasus Popup Plugin
 Plugin URI:  https://developer.wordpress.org/plugins/the-basics/
-Description: This allows you to create a modal/pop-up on your website with just a shortcode.
-Version:     1.0
+Description: Create a modal/pop-up with a shortcode, or manage a site-wide popup (logo, headings, text, button, coupon code) from the Popup Settings page.
+Version:     1.1
 Author:      Jim O'Brien
 Author URI:  https://visionquestdevelopment.com/
 License:     GPL2
@@ -18,6 +18,14 @@ Domain Path: /languages
 	if ( ! defined( 'ABSPATH' ) ) {
 		exit;
 	}
+
+	if ( ! defined( 'PEGASUS_POPUP_PLUGIN_FILE' ) ) {
+		define( 'PEGASUS_POPUP_PLUGIN_FILE', __FILE__ );
+	}
+
+	// Site-wide popup managed from the Popup Settings page.
+	require_once plugin_dir_path( __FILE__ ) . 'includes/settings-page.php';
+	require_once plugin_dir_path( __FILE__ ) . 'includes/site-popup.php';
 
 	function pegasus_popup_admin_table_css() {
 		if ( popup_check_main_theme_name() == 'Pegasus' || popup_check_main_theme_name() == 'Pegasus Child' ) {
